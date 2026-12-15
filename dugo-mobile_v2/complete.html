@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="늘 내려놓던 곳에 작은 수납을 만들어요. 두고의 생활 수납 소품을 찾고, 내 공간에 맞는지 살펴보는 쇼핑 데모.">
+  <meta name="theme-color" content="#F3F4F6">
+  <title>두고 · 결제 완료</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main class="screen" id="screen" data-page="complete" tabindex="-1">
+    <header class="header">
+      <img class="logo" src="./assets/dugo-logo.png" width="557" height="312" alt="두고 DUGO">
+      <p class="header-label">결제 완료</p>
+    </header>
+    <section class="banner" aria-labelledby="page-title">
+      <h1 id="page-title">결제가 완료됐어요</h1>
+      <p class="hint">모의 주문이 접수됐어요.</p>
+    </section>
+    <section class="panel" aria-labelledby="receipt-title">
+      <h2 id="receipt-title">주문 내역</h2>
+      <dl class="price-list">
+        <div><dt>주문번호</dt><dd class="number">DUGO-DEMO-01</dd></div>
+        <div><dt class="condition" data-value="name">열쇠 트레이</dt><dd></dd></div>
+        <div><dt>결제 금액</dt><dd><span class="number" data-value="total">19,000</span>원</dd></div>
+      </dl>
+    </section>
+    <section class="panel" aria-labelledby="delivery-title">
+      <h2 id="delivery-title">배송 안내</h2>
+      <p class="hint">테스트 주소 · 101호</p>
+    </section>
+    <a class="button primary" href="./index.html">홈으로 돌아가기</a>
+  </main>
+</body>
+</html>

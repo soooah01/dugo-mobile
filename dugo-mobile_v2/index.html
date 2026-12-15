@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="늘 내려놓던 곳에 작은 수납을 만들어요. 두고의 생활 수납 소품을 찾고, 내 공간에 맞는지 살펴보는 쇼핑 데모.">
+  <meta name="theme-color" content="#F3F4F6">
+  <title>두고 · 생활 수납 소품</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main class="screen" id="screen" tabindex="-1">
+    <header class="header">
+      <img class="logo" src="./assets/dugo-logo.png" width="557" height="312" alt="두고 DUGO">
+      <p class="header-label">생활 수납 소품</p>
+    </header>
+    <section class="banner" aria-labelledby="page-title">
+      <h1 id="page-title">툭 두고, 바로 집고</h1>
+      <p class="hint">늘 내려놓던 곳에 작은 수납을 만들어요.</p>
+    </section>
+    <section class="section" aria-labelledby="home-products">
+      <h2 id="home-products">매일 쓰는 정리 소품</h2>
+      <ul class="home-products">
+        <li data-product="key-tray">
+          <a class="tile" href="./detail.html?product=key-tray&amp;from=home">
+            <img class="product-photo" src="./assets/key-tray-home.webp" alt="" width="392" height="392">
+            <span class="tile-name" data-value="name">열쇠 트레이</span>
+            <span class="small" data-value="place">현관 선반</span>
+          </a>
+        </li>
+        <li data-product="phone-stand">
+          <a class="tile" href="./detail.html?product=phone-stand&amp;from=home">
+            <img class="product-photo" src="./assets/phone-stand-home.webp" alt="" width="392" height="392">
+            <span class="tile-name" data-value="name">스마트폰 거치대</span>
+            <span class="small" data-value="place">책상</span>
+          </a>
+        </li>
+        <li data-product="glasses-mat">
+          <a class="tile" href="./detail.html?product=glasses-mat&amp;from=home">
+            <img class="product-photo" src="./assets/glasses-mat-home.webp" alt="" width="392" height="392">
+            <span class="tile-name" data-value="name">안경 매트</span>
+            <span class="small" data-value="place">협탁</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <section class="section" aria-labelledby="find-place">
+      <h2 id="find-place">놓을 장소로 찾기</h2>
+      <div class="filter-options">
+        <a class="button secondary" href="./browse.html?by=place&amp;filter=key-tray" data-filter="key-tray" data-dimension="place">현관 선반</a>
+        <a class="button secondary" href="./browse.html?by=place&amp;filter=phone-stand" data-filter="phone-stand" data-dimension="place">책상</a>
+        <a class="button secondary" href="./browse.html?by=place&amp;filter=glasses-mat" data-filter="glasses-mat" data-dimension="place">협탁</a>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="find-object">
+      <h2 id="find-object">정리할 물건으로 찾기</h2>
+      <div class="filter-options">
+        <a class="button secondary" href="./browse.html?by=object&amp;filter=key-tray" data-filter="key-tray" data-dimension="object">열쇠</a>
+        <a class="button secondary" href="./browse.html?by=object&amp;filter=phone-stand" data-filter="phone-stand" data-dimension="object">스마트폰</a>
+        <a class="button secondary" href="./browse.html?by=object&amp;filter=glasses-mat" data-filter="glasses-mat" data-dimension="object">안경</a>
+      </div>
+    </section>
+    <a class="button primary" href="./browse.html">전체 상품 보기</a>
+  </main>
+</body>
+</html>
