@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="늘 내려놓던 곳에 작은 수납을 만들어요. 두고의 생활 수납 소품을 찾고, 내 공간에 맞는지 살펴보는 쇼핑 데모.">
+  <meta name="theme-color" content="#faf6ef">
+  <title>두고 · 상품 상세</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main class="screen" id="screen" data-page="detail" tabindex="-1">
+    <header class="header with-back">
+      <a class="icon-button" href="./browse.html" data-back aria-label="뒤로 가기"><img class="arrow-icon" src="./assets/arrow-left.png" width="24" height="24" alt=""></a>
+      <img class="logo" src="./assets/dugo-logo.png" width="557" height="312" alt="두고 DUGO">
+      <p class="header-label">상품 상세</p>
+    </header>
+    <img data-product-image class="product-photo detail-photo" src="./assets/products/key-tray.png" alt="차키와 열쇠를 담은 더스티 블루 트레이" width="1024" height="1024">
+    <section class="detail-heading" aria-labelledby="page-title">
+      <p class="small" data-value="place">현관 선반</p>
+      <h1 class="screen-title" id="page-title" data-value="name">차키·열쇠 트레이</h1>
+      <p class="price"><span class="number" data-value="price">16,000</span>원</p>
+    </section>
+    <section class="panel" aria-labelledby="condition-title">
+      <h2 id="condition-title">놓을 공간과 사용 조건</h2>
+      <p class="condition"><span class="number" data-value="size">15 × 9 cm</span></p>
+      <p class="hint" data-value="condition">차키와 열쇠를 나란히 놓기 좋은 낮은 트레이</p>
+      <p class="form-status" data-value="fit">치수 미확인</p>
+      <p class="hint" data-value="description">외출할 때 열쇠를 한 손으로 집어요.</p>
+    </section>
+    <section class="panel" aria-label="옵션과 배송비">
+      <p class="condition">기본 옵션 · 수량 1개</p>
+      <p class="hint">배송비 <span class="number" data-value="shipping">3,000</span>원 · 예시</p>
+    </section>
+    <a class="button primary" href="./checkout.html" data-forward="checkout.html">바로 구매</a>
+  </main>
+</body>
+</html>
