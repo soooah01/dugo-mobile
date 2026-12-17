@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="늘 내려놓던 곳에 작은 수납을 만들어요. 두고의 생활 수납 소품을 찾고, 내 공간에 맞는지 살펴보는 쇼핑 데모.">
+  <meta name="theme-color" content="#F3F4F6">
+  <title>두고 · 상품 탐색·비교</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main class="screen" id="screen" data-page="browse" tabindex="-1">
+    <header class="header with-back">
+      <a class="icon-button" href="./index.html" data-back aria-label="뒤로 가기"><img class="arrow-icon" src="./assets/arrow-left.png" width="24" height="24" alt=""></a>
+      <img class="logo" src="./assets/dugo-logo.png" width="557" height="312" alt="두고 DUGO">
+      <p class="header-label">상품 탐색·비교</p>
+    </header>
+    <div class="section">
+      <h1 class="screen-title" id="page-title">내 자리에 맞는 소품</h1>
+      <p class="filter-label">전체 상품</p>
+      <button class="button secondary compact" type="button" data-action="reset">전체 상품</button>
+    </div>
+    <section class="panel" aria-labelledby="compare-title">
+      <h2 id="compare-title">배치 공간 비교</h2>
+      <p class="hint">기존 물건을 옮기지 않고 쓸 공간을 재요.</p>
+      <form class="dimension-form" id="space-form">
+        <div class="dimensions">
+          <label class="field">가로 · cm
+            <input name="width" type="number" min=".1" step="any" inputmode="decimal"
+              value="" required>
+          </label>
+          <label class="field">깊이 · cm
+            <input name="depth" type="number" min=".1" step="any" inputmode="decimal"
+              value="" required>
+          </label>
+        </div>
+        <button class="button secondary" type="submit">입력 치수로 비교</button>
+        <button class="button secondary" type="button" data-action="example">예시 치수 20 × 16 cm로 비교</button>
+      </form>
+      <p class="form-status" id="space-status" tabindex="-1" role="status">치수 미확인</p>
+    </section>
+    <section class="section" aria-labelledby="result-title">
+      <h2 id="result-title">상품 3개</h2>
+      <ul class="result-list">
+        <li data-product="key-tray">
+          <a class="tile result-tile" href="./detail.html?product=key-tray">
+            <img class="product-photo" src="./assets/key-tray.webp" alt="" width="548" height="274">
+            <span>
+              <span class="tile-name"><span data-value="name">열쇠 트레이</span> · <span class="number" data-value="price">16,000</span>원</span>
+              <span class="small"><span data-value="place">현관 선반</span> · 외부 <span class="number" data-value="size">14 × 9 cm</span></span>
+              <span class="small fit" hidden></span>
+            </span>
+          </a>
+        </li>
+        <li data-product="phone-stand">
+          <a class="tile result-tile" href="./detail.html?product=phone-stand">
+            <img class="product-photo" src="./assets/phone-stand.webp" alt="" width="548" height="274">
+            <span>
+              <span class="tile-name"><span data-value="name">스마트폰 거치대</span> · <span class="number" data-value="price">22,000</span>원</span>
+              <span class="small"><span data-value="place">책상</span> · 외부 <span class="number" data-value="size">9 × 10 cm</span></span>
+              <span class="small fit" hidden></span>
+            </span>
+          </a>
+        </li>
+        <li data-product="glasses-mat">
+          <a class="tile result-tile" href="./detail.html?product=glasses-mat">
+            <img class="product-photo" src="./assets/glasses-mat.webp" alt="" width="548" height="274">
+            <span>
+              <span class="tile-name"><span data-value="name">안경 매트</span> · <span class="number" data-value="price">18,000</span>원</span>
+              <span class="small"><span data-value="place">협탁</span> · 외부 <span class="number" data-value="size">18 × 9 cm</span></span>
+              <span class="small fit" hidden></span>
+            </span>
+          </a>
+        </li>
+      </ul>
+      <p class="small">가격과 치수는 예시예요.</p>
+    </section>
+    <template id="placement-template">
+      <button class="button secondary placement-toggle" type="button"
+        aria-expanded="false" aria-controls="placement-preview">
+        내 공간에 놓아보기
+      </button>
+
+      <section id="placement-preview" class="panel placement-preview"
+        aria-labelledby="placement-title" hidden>
+        <h3 id="placement-title" data-placement-title>내 공간에 놓아보기</h3>
+        <p class="small" data-placement-sizes></p>
+
+        <div class="placement-diagram" data-placement-diagram aria-hidden="true" hidden>
+          <div class="placement-area"></div>
+          <div class="placement-product"></div>
+        </div>
+
+        <p class="form-status" data-placement-result role="status"></p>
+
+        <div class="placement-actions">
+          <button class="button secondary" type="button" data-placement-edit>
+            치수 수정
+          </button>
+          <a class="button primary" data-placement-detail href="./detail.html">
+            상품 상세 보기
+          </a>
+        </div>
+      </section>
+    </template>
+  </main>
+</body>
+</html>

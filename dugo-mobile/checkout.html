@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="늘 내려놓던 곳에 작은 수납을 만들어요. 두고의 생활 수납 소품을 찾고, 내 공간에 맞는지 살펴보는 쇼핑 데모.">
+  <meta name="theme-color" content="#F3F4F6">
+  <title>두고 · 주문·결제</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main class="screen" id="screen" data-page="checkout" tabindex="-1">
+    <header class="header with-back">
+      <a class="icon-button" href="./detail.html" data-back aria-label="뒤로 가기"><img class="arrow-icon" src="./assets/arrow-left.png" width="24" height="24" alt=""></a>
+      <img class="logo" src="./assets/dugo-logo.png" width="557" height="312" alt="두고 DUGO">
+      <p class="header-label">주문·결제</p>
+    </header>
+    <section class="panel" aria-labelledby="page-title">
+      <p class="small">주문 상품 · 1개</p>
+      <h1 class="screen-title" id="page-title" data-value="name">열쇠 트레이</h1>
+    </section>
+    <section class="section" aria-labelledby="shipping-title">
+      <h2 id="shipping-title">배송 정보</h2>
+      <div class="shipping-fields">
+        <label class="field">받는 사람 <input value="두고 테스트" readonly></label>
+        <label class="field">연락처 <input class="number" value="010-0000-0000" readonly></label>
+        <label class="field">배송지 <input value="테스트 주소 · 101호" readonly></label>
+      </div>
+    </section>
+    <section class="panel" aria-label="결제 수단">
+      <p class="small">결제 수단</p>
+      <p class="condition">테스트 카드</p>
+    </section>
+    <section class="panel" aria-label="결제 금액">
+      <dl class="price-list">
+        <div><dt>상품 금액</dt><dd><span class="number" data-value="price">16,000</span>원</dd></div>
+        <div><dt>배송비</dt><dd><span class="number" data-value="shipping">3,000</span>원</dd></div>
+        <div class="total"><dt>최종 결제 금액</dt><dd><span class="number" data-value="total">19,000</span>원</dd></div>
+      </dl>
+    </section>
+    <a class="button primary" href="./complete.html" data-forward="complete.html">모의 결제하기</a>
+    <p class="small">예시 배송 정보로 진행돼요.</p>
+  </main>
+</body>
+</html>
