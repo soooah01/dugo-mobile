@@ -3,65 +3,108 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="늘 내려놓던 곳에 작은 수납을 만들어요. 두고의 생활 수납 소품을 찾고, 내 공간에 맞는지 살펴보는 쇼핑 데모.">
-  <meta name="theme-color" content="#F3F4F6">
-  <title>두고 · 생활 수납 소품</title>
+  <meta name="theme-color" content="#faf6ef">
+  <meta name="description" content="매일 손이 가는 물건에 작은 자리를 만들어 주는 두고의 도자기 정리 소품.">
+  <title>두고 DUGO · 생활 수납 소품</title>
   <link rel="stylesheet" href="./styles.css">
-  <script src="./app.js" defer></script>
+  <link rel="stylesheet" href="./home.css">
 </head>
-<body>
-  <main class="screen" id="screen" tabindex="-1">
-    <header class="header">
-      <img class="logo" src="./assets/dugo-logo.png" width="557" height="312" alt="두고 DUGO">
-      <p class="header-label">생활 수납 소품</p>
-    </header>
-    <section class="banner" aria-labelledby="page-title">
-      <h1 id="page-title">툭 두고, 바로 집고</h1>
-      <p class="hint">늘 내려놓던 곳에 작은 수납을 만들어요.</p>
+<body class="dugo-home">
+  <a class="home-skip" href="#main">본문 바로가기</a>
+  <header class="home-header home-wrap" id="top">
+    <a class="home-logo" href="./index.html" aria-label="두고 홈">
+      <img src="./assets/dugo-logo.png" alt="두고 DUGO" width="557" height="312">
+    </a>
+    <nav class="home-nav" aria-label="홈 섹션">
+      <a class="home-nav-cta" href="#collection">상품 보기 <span aria-hidden="true">↓</span></a>
+      <a class="home-nav-about" href="#about">브랜드 소개 <span aria-hidden="true">↓</span></a>
+    </nav>
+    <a class="home-utility" href="./browse.html#compare-title">공간 배치 <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="home-intro home-wrap" aria-labelledby="home-title">
+      <p class="intro-label">두고의 도자기 컬렉션</p>
+      <h1 id="home-title"><span>툭 두고,</span> <span>바로 집고.</span></h1>
+      <p class="intro-description">매일 손이 가는 물건에 작은 자리를.<br>현관부터 화장대까지, 한 뼘에 놓는 도자기 소품.</p>
     </section>
-    <section class="section" aria-labelledby="home-products">
-      <h2 id="home-products">매일 쓰는 정리 소품</h2>
-      <ul class="home-products">
-        <li data-product="key-tray">
-          <a class="tile" href="./detail.html?product=key-tray&amp;from=home">
-            <img class="product-photo" src="./assets/key-tray-home.webp" alt="" width="392" height="392">
-            <span class="tile-name" data-value="name">열쇠 트레이</span>
-            <span class="small" data-value="place">현관 선반</span>
+
+    <section class="home-catalog home-wrap" id="collection" aria-labelledby="collection-title">
+      <div class="catalog-heading">
+        <h2 id="collection-title">매일 쓰는 정리 소품</h2>
+        <a class="home-text-link" href="./browse.html">전체 상품 비교 <span aria-hidden="true">↗</span></a>
+      </div>
+      <nav class="room-links" aria-label="놓을 장소로 찾기">
+        <a href="./browse.html?by=place&amp;filter=key-tray">현관 선반</a>
+        <a href="./browse.html?by=place&amp;filter=phone-stand">책상</a>
+        <a href="./browse.html?by=place&amp;filter=glasses-mat">협탁</a>
+        <a href="./browse.html?by=place&amp;filter=jewelry-tray">화장대</a>
+      </nav>
+
+      <ul class="catalog-grid">
+        <li>
+          <a class="catalog-card" href="./detail.html?product=tomorrow-pocket&amp;from=home">
+            <img class="catalog-photo" src="./assets/products/tomorrow-pocket.png" width="1024" height="1024" alt="크림색 도자기 포켓에 꽂힌 봉투와 수첩" fetchpriority="high">
+            <div class="card-caption"><h3>내일 챙김 포켓</h3><span aria-hidden="true">↗</span>
+              <p>현관 선반 · 18 × 7 cm</p></div>
           </a>
         </li>
-        <li data-product="phone-stand">
-          <a class="tile" href="./detail.html?product=phone-stand&amp;from=home">
-            <img class="product-photo" src="./assets/phone-stand-home.webp" alt="" width="392" height="392">
-            <span class="tile-name" data-value="name">스마트폰 거치대</span>
-            <span class="small" data-value="place">책상</span>
+        <li>
+          <a class="catalog-card" href="./detail.html?product=glasses-mat&amp;from=home">
+            <img class="catalog-photo" src="./assets/products/glasses-mat.png" width="1024" height="1024" alt="블루 테두리의 도자기 받침에 놓인 브라운 안경">
+            <div class="card-caption"><h3>안경 매트</h3><span aria-hidden="true">↗</span>
+              <p>협탁 · 18 × 8 cm</p></div>
           </a>
         </li>
-        <li data-product="glasses-mat">
-          <a class="tile" href="./detail.html?product=glasses-mat&amp;from=home">
-            <img class="product-photo" src="./assets/glasses-mat-home.webp" alt="" width="392" height="392">
-            <span class="tile-name" data-value="name">안경 매트</span>
-            <span class="small" data-value="place">협탁</span>
+        <li>
+          <a class="catalog-card" href="./detail.html?product=jewelry-tray-round&amp;from=home">
+            <img class="catalog-photo" src="./assets/products/jewelry-tray-round.png" width="1024" height="1024" alt="블루 원형 트레이의 반지 기둥과 진주 귀걸이">
+            <div class="card-caption"><h3>원형 액세서리 트레이</h3><span aria-hidden="true">↗</span>
+              <p>화장대 · 지름 10 cm</p></div>
+          </a>
+        </li>
+        <li>
+          <a class="catalog-card" href="./detail.html?product=key-tray&amp;from=home">
+            <img class="catalog-photo" src="./assets/products/key-tray.png" width="1024" height="1024" alt="더스티 블루 트레이에 나란히 놓인 차키와 열쇠" loading="lazy">
+            <div class="card-caption"><h3>차키·열쇠 트레이</h3><span aria-hidden="true">↗</span>
+              <p>현관 선반 · 15 × 9 cm</p></div>
+          </a>
+        </li>
+        <li>
+          <a class="catalog-card" href="./detail.html?product=phone-stand&amp;from=home">
+            <img class="catalog-photo" src="./assets/products/phone-stand.png" width="1024" height="1024" alt="살구색 받침이 있는 도자기 거치대에서 충전 중인 스마트폰" loading="lazy">
+            <div class="card-caption"><h3>스마트폰 거치대</h3><span aria-hidden="true">↗</span>
+              <p>책상 · 8.5 × 9 cm</p></div>
+          </a>
+        </li>
+        <li>
+          <a class="catalog-card" href="./detail.html?product=jewelry-tray&amp;from=home">
+            <img class="catalog-photo" src="./assets/products/jewelry-tray.png" width="1024" height="1024" alt="블루 체크가 그려진 크림색 트레이에 담긴 반지와 목걸이" loading="lazy">
+            <div class="card-caption"><h3>블루 체크 액세서리 트레이</h3><span aria-hidden="true">↗</span>
+              <p>화장대 · 11 × 8 cm</p></div>
           </a>
         </li>
       </ul>
     </section>
-    <section class="section" aria-labelledby="find-place">
-      <h2 id="find-place">놓을 장소로 찾기</h2>
-      <div class="filter-options">
-        <a class="button secondary" href="./browse.html?by=place&amp;filter=key-tray" data-filter="key-tray" data-dimension="place">현관 선반</a>
-        <a class="button secondary" href="./browse.html?by=place&amp;filter=phone-stand" data-filter="phone-stand" data-dimension="place">책상</a>
-        <a class="button secondary" href="./browse.html?by=place&amp;filter=glasses-mat" data-filter="glasses-mat" data-dimension="place">협탁</a>
+
+    <section class="home-service home-wrap" aria-labelledby="service-title">
+      <div>
+        <h2 id="service-title">내 공간에 놓아보기</h2>
+        <p>선반의 가로와 깊이를 입력해 제품이 들어가는지 확인해요.</p>
       </div>
+      <a class="home-utility" href="./browse.html#compare-title">치수 비교하기 <span aria-hidden="true">↗</span></a>
     </section>
-    <section class="section" aria-labelledby="find-object">
-      <h2 id="find-object">정리할 물건으로 찾기</h2>
-      <div class="filter-options">
-        <a class="button secondary" href="./browse.html?by=object&amp;filter=key-tray" data-filter="key-tray" data-dimension="object">열쇠</a>
-        <a class="button secondary" href="./browse.html?by=object&amp;filter=phone-stand" data-filter="phone-stand" data-dimension="object">스마트폰</a>
-        <a class="button secondary" href="./browse.html?by=object&amp;filter=glasses-mat" data-filter="glasses-mat" data-dimension="object">안경</a>
-      </div>
-    </section>
-    <a class="button primary" href="./browse.html">전체 상품 보기</a>
   </main>
+
+  <footer class="home-footer" id="about" aria-labelledby="about-title">
+    <div class="home-wrap footer-inner">
+      <img src="./assets/dugo-logo.png" alt="두고 DUGO" width="557" height="312" loading="lazy">
+      <div>
+        <h2 id="about-title">두고 소개</h2>
+        <p>두고는 매일 내려놓는 물건을<br>다음에도 그 자리에서 찾을 수 있도록 생활 소품을 만들어요.</p>
+      </div>
+      <a class="home-text-link" href="#top">맨 위로 <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
 </body>
 </html>
