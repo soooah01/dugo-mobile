@@ -35,273 +35,276 @@ const products = [
 ];
 
 const shippingFee = 3000;
-const orderNumber = "DUGO-DEMO-01";
-const demoAddress = "테스트 주소 · 101호";
-const number = new Intl.NumberFormat("ko-KR");
-const root = document.querySelector("#screen");
-const labels = {
-  home: "생활 수납 소품",
-  browse: "상품 탐색·비교",
-  detail: "상품 상세",
-  checkout: "주문·결제",
-  complete: "결제 완료",
+
+const root = document.querySelector('#screen');
+const formatter = new Intl.NumberFormat('ko-KR');
+const imageDescriptions = {
+  'key-tray': '현관 선반의 갈색 트레이에 담긴 열쇠',
+  'phone-stand': '나무 거치대에 세워 둔 스마트폰',
+  'glasses-mat': '협탁 위 갈색 매트에 놓인 안경',
 };
-const initial = { screen: "home", filter: null, productId: null, space: null };
-const money = value => `<span class="number">${number.format(value)}</span>원`;
-const size = product => `<span class="number">${product.width} × ${product.depth} cm</span>`;
 
-let state = history.state?.dugo ?? initial;
-history.replaceState({ dugo: state }, "");
-
-function header(screen) {
-  const hasBack = ["browse", "detail", "checkout"].includes(screen);
-  return `
-    <header class="header${hasBack ? " with-back" : ""}">
-      ${hasBack ? '<button class="icon-button" type="button" data-action="back" aria-label="뒤로 가기"><img class="arrow-icon" src="./assets/arrow-left.png" width="24" height="24" alt=""></button>' : ""}
-      <img class="logo" src="./assets/dugo-logo.png" width="557" height="312" alt="두고 DUGO">
-      <p class="header-label">${labels[screen]}</p>
-    </header>`;
+function findProduct(id) {
+  return products.find(product => product.id === id);
 }
 
-function productImage(product, placement = "list") {
-  const descriptions = {
-    "key-tray": "현관 선반의 갈색 트레이에 담긴 열쇠",
-    "phone-stand": "나무 거치대에 세워 둔 스마트폰",
-    "glasses-mat": "협탁 위 갈색 매트에 놓인 안경",
+function validSpace(width, depth) {
+  return Number.isFinite(width) && Number.isFinite(depth) && width > 0 && depth > 0;
+}
+
+function readState() {
+  const params = new URLSearchParams(location.search);
+  const comparison = new URLSearchParams(location.hash.slice(1));
+  // The current comparison replaces the previous values carried in the URL.
+  const dimensions = comparison.has('width') ? comparison : params;
+  const width = Number(dimensions.get('width'));
+  const depth = Number(dimensions.get('depth'));
+  const dimension = params.get('by');
+  const filter = ['place', 'object'].includes(dimension) && findProduct(params.get('filter'));
+  return {
+    product: findProduct(params.get('product')) ?? products[0],
+    fromHome: params.get('from') === 'home',
+    filter: filter ? { dimension, product: filter } : null,
+    space: validSpace(width, depth) ? { width, depth } : null,
+    previewProduct: findProduct(comparison.get('preview') ?? params.get('preview')) ?? null,
   };
-  const detail = placement === "detail";
-  const home = placement === "home";
-  const filename = home ? `${product.id}-home` : product.id;
-  const dimensions = home ? 'width="392" height="392"' : 'width="548" height="274"';
-  return `<img class="product-photo${detail ? " detail-photo" : ""}" src="./assets/${filename}.webp" alt="${detail ? descriptions[product.id] : ""}" ${dimensions}>`;
 }
 
-function home() {
-  const productTiles = products.map(product => `
-    <li>
-      <button class="tile" type="button" data-action="product" data-id="${product.id}">
-        ${productImage(product, "home")}
-        <span class="tile-name">${product.name}</span>
-        <span class="small">${product.place}</span>
-      </button>
-    </li>`).join("");
-
-  function filterSection(title, dimension) {
-    const heading = dimension === "place" ? "find-place" : "find-object";
-    const buttons = products.map(product => `
-      <button class="button secondary" type="button" data-action="filter"
-        data-dimension="${dimension}" data-id="${product.id}">${product[dimension]}</button>`).join("");
-    return `<section class="section" aria-labelledby="${heading}">
-      <h2 id="${heading}">${title}</h2>
-      <div class="filter-options">${buttons}</div>
-    </section>`;
+function pageLink(filename, { product, filter, space, fromHome, previewProduct } = {}) {
+  const params = new URLSearchParams();
+  if (product) params.set('product', product.id);
+  if (filter) {
+    params.set('by', filter.dimension);
+    params.set('filter', filter.product.id);
   }
-
-  return `
-    <section class="banner" aria-labelledby="page-title">
-      <h1 id="page-title">툭 두고, 바로 집고</h1>
-      <p class="hint">늘 내려놓던 곳에 작은 수납을 만들어요.</p>
-    </section>
-    <section class="section" aria-labelledby="home-products">
-      <h2 id="home-products">매일 쓰는 정리 소품</h2>
-      <ul class="home-products">${productTiles}</ul>
-    </section>
-    ${filterSection("놓을 장소로 찾기", "place")}
-    ${filterSection("정리할 물건으로 찾기", "object")}
-    <button class="button primary" type="button" data-action="browse">전체 상품 보기</button>`;
-}
-
-function fitMessage(product) {
-  if (!state.space) return "치수 미확인";
-  return product.width <= state.space.width && product.depth <= state.space.depth
-    ? "입력한 공간에 배치 가능"
-    : "입력한 공간보다 크기가 커요";
-}
-
-function browse() {
-  const items = state.filter ? products.filter(p => p.id === state.filter.id) : products;
-  const filtered = items[0];
-  const filterLabel = state.filter
-    ? `${state.filter.dimension === "place" ? "장소" : "물건"} · ${filtered[state.filter.dimension]}`
-    : "전체 상품";
-  const status = state.space ? "제품별 배치 가능 여부를 확인하세요." : "치수 미확인";
-
-  return `
-    <div class="section">
-      <h1 class="screen-title" id="page-title">내 자리에 맞는 소품</h1>
-      <p class="filter-label">${filterLabel}</p>
-      <button class="button secondary compact" type="button" data-action="reset">전체 상품</button>
-    </div>
-    <section class="panel" aria-labelledby="compare-title">
-      <h2 id="compare-title">배치 공간 비교</h2>
-      <p class="hint">기존 물건을 옮기지 않고 쓸 공간을 재요.</p>
-      <form class="dimension-form" id="space-form">
-        <div class="dimensions">
-          <label class="field">가로 · cm
-            <input name="width" type="number" min=".1" step="any" inputmode="decimal"
-              value="${state.space?.width ?? ""}" required>
-          </label>
-          <label class="field">깊이 · cm
-            <input name="depth" type="number" min=".1" step="any" inputmode="decimal"
-              value="${state.space?.depth ?? ""}" required>
-          </label>
-        </div>
-        <button class="button secondary" type="submit">입력 치수로 비교</button>
-        <button class="button secondary" type="button" data-action="example">예시 치수 20 × 16 cm로 비교</button>
-      </form>
-      <p class="form-status" id="space-status" tabindex="-1" role="status">${status}</p>
-    </section>
-    <section class="section" aria-labelledby="result-title">
-      <h2 id="result-title">상품 ${items.length}개</h2>
-      <ul class="result-list">
-        ${items.map(product => `<li>
-          <button class="tile result-tile" type="button" data-action="product" data-id="${product.id}">
-            ${productImage(product)}
-            <span>
-              <span class="tile-name">${product.name} · ${money(product.price)}</span>
-              <span class="small">${product.place} · 외부 ${size(product)}</span>
-              ${state.space ? `<span class="small fit">${fitMessage(product)}</span>` : ""}
-            </span>
-          </button>
-        </li>`).join("")}
-      </ul>
-      <p class="small">가격과 치수는 예시예요.</p>
-    </section>`;
-}
-
-function detail(product) {
-  return `
-    ${productImage(product, "detail")}
-    <section class="detail-heading" aria-labelledby="page-title">
-      <p class="small">${product.place}</p>
-      <h1 class="screen-title" id="page-title">${product.name}</h1>
-      <p class="price">${money(product.price)}</p>
-    </section>
-    <section class="panel" aria-labelledby="condition-title">
-      <h2 id="condition-title">놓을 공간과 사용 조건</h2>
-      <p class="condition">${size(product)}</p>
-      <p class="hint">${product.condition}</p>
-      <p class="form-status">${fitMessage(product)}</p>
-      <p class="hint">${product.description}</p>
-    </section>
-    <section class="panel" aria-label="옵션과 배송비">
-      <p class="condition">기본 옵션 · 수량 1개</p>
-      <p class="hint">배송비 ${money(shippingFee)} · 예시</p>
-    </section>
-    <button class="button primary" type="button" data-action="checkout">바로 구매</button>`;
-}
-
-function checkout(product) {
-  return `
-    <section class="panel" aria-labelledby="page-title">
-      <p class="small">주문 상품 · 1개</p>
-      <h1 class="screen-title" id="page-title">${product.name}</h1>
-    </section>
-    <section class="section" aria-labelledby="shipping-title">
-      <h2 id="shipping-title">배송 정보</h2>
-      <div class="shipping-fields">
-        <label class="field">받는 사람 <input value="두고 테스트" readonly></label>
-        <label class="field">연락처 <input class="number" value="010-0000-0000" readonly></label>
-        <label class="field">배송지 <input value="${demoAddress}" readonly></label>
-      </div>
-    </section>
-    <section class="panel" aria-label="결제 수단">
-      <p class="small">결제 수단</p>
-      <p class="condition">테스트 카드</p>
-    </section>
-    <section class="panel" aria-label="결제 금액">
-      <dl class="price-list">
-        <div><dt>상품 금액</dt><dd>${money(product.price)}</dd></div>
-        <div><dt>배송비</dt><dd>${money(shippingFee)}</dd></div>
-        <div class="total"><dt>최종 결제 금액</dt><dd>${money(product.price + shippingFee)}</dd></div>
-      </dl>
-    </section>
-    <button class="button primary" type="button" data-action="pay">모의 결제하기</button>
-    <p class="small">예시 배송 정보로 진행돼요.</p>`;
-}
-
-function complete(product) {
-  return `
-    <section class="banner" aria-labelledby="page-title">
-      <h1 id="page-title">결제가 완료됐어요</h1>
-      <p class="hint">모의 주문이 접수됐어요.</p>
-    </section>
-    <section class="panel" aria-labelledby="receipt-title">
-      <h2 id="receipt-title">주문 내역</h2>
-      <dl class="price-list">
-        <div><dt>주문번호</dt><dd class="number">${orderNumber}</dd></div>
-        <div><dt class="condition">${product.name}</dt><dd></dd></div>
-        <div><dt>결제 금액</dt><dd>${money(product.price + shippingFee)}</dd></div>
-      </dl>
-    </section>
-    <section class="panel" aria-labelledby="delivery-title">
-      <h2 id="delivery-title">배송 안내</h2>
-      <p class="hint">${demoAddress}</p>
-    </section>
-    <button class="button primary" type="button" data-action="home">홈으로 돌아가기</button>`;
-}
-
-function render(focusScreen = false) {
-  const product = products.find(item => item.id === state.productId);
-  let body;
-  switch (state.screen) {
-    case "browse": body = browse(); break;
-    case "detail": body = detail(product); break;
-    case "checkout": body = checkout(product); break;
-    case "complete": body = complete(product); break;
-    default: body = home();
+  if (space) {
+    params.set('width', space.width);
+    params.set('depth', space.depth);
   }
-  root.innerHTML = header(state.screen) + body;
-  document.title = `두고 · ${labels[state.screen]}`;
-  if (focusScreen) {
-    root.focus({ preventScroll: true });
-    window.scrollTo({ top: 0 });
+  if (fromHome) params.set('from', 'home');
+  if (previewProduct) params.set('preview', previewProduct.id);
+  return './' + filename + (params.size ? '?' + params.toString() : '');
+}
+
+function saveComparison(state) {
+  const params = new URLSearchParams(state.space ?? {});
+  // An empty value closes a preview previously restored from the URL query.
+  params.set('preview', state.previewProduct?.id ?? '');
+  history.replaceState(null, '', '#' + params.toString());
+}
+
+function fitMessage(product, space) {
+  if (!space) return '치수 미확인';
+  return product.width <= space.width && product.depth <= space.depth
+    ? '입력한 공간에 배치 가능'
+    : '입력한 공간보다 크기가 커요';
+}
+
+function setValues(parent, values) {
+  for (const node of parent.querySelectorAll('[data-value]')) {
+    node.textContent = values[node.dataset.value];
   }
 }
 
-function navigate(screen, changes = {}) {
-  state = { ...state, ...changes, screen };
-  const hash = screen === "home" ? "" : `#${screen}`;
-  history.pushState({ dugo: state }, "", location.pathname + hash);
-  render(true);
+function productValues(product, space) {
+  return {
+    name: product.name,
+    place: product.place,
+    price: formatter.format(product.price),
+    size: product.width + ' × ' + product.depth + ' cm',
+    fit: fitMessage(product, space),
+    condition: product.condition,
+    description: product.description,
+    shipping: formatter.format(shippingFee),
+    total: formatter.format(product.price + shippingFee),
+  };
 }
 
-function updateBrowse(changes, focusId) {
-  state = { ...state, ...changes };
-  history.replaceState({ dugo: state }, "");
-  render();
-  document.querySelector(focusId)?.focus();
-}
-
-root.addEventListener("click", event => {
-  const trigger = event.target.closest("button[data-action]");
-  if (!trigger) return;
-  const { action, dimension, id } = trigger.dataset;
-  switch (action) {
-    case "home": navigate("home", initial); break;
-    case "back": history.back(); break;
-    case "browse": navigate("browse", { filter: null, space: null }); break;
-    case "filter": navigate("browse", { filter: { dimension, id }, space: null }); break;
-    case "reset": updateBrowse({ filter: null, space: null }, '[data-action="reset"]'); break;
-    case "example": updateBrowse({ space: { width: 20, depth: 16 } }, "#space-status"); break;
-    case "product": navigate("detail", { productId: id }); break;
-    case "checkout": navigate("checkout"); break;
-    case "pay": navigate("complete"); break;
+function showHome() {
+  for (const card of root.querySelectorAll('[data-product]')) {
+    setValues(card, productValues(findProduct(card.dataset.product)));
   }
-});
+  for (const link of root.querySelectorAll('[data-filter]')) {
+    link.textContent = findProduct(link.dataset.filter)[link.dataset.dimension];
+  }
+}
 
-root.addEventListener("submit", event => {
-  if (event.target.id !== "space-form") return;
-  event.preventDefault();
-  const width = event.target.elements.width.valueAsNumber;
-  const depth = event.target.elements.depth.valueAsNumber;
-  if (!(Number.isFinite(width) && Number.isFinite(depth) && width > 0 && depth > 0)) return;
-  updateBrowse({ space: { width, depth } }, "#space-status");
-});
+function startBrowse(state) {
+  const form = root.querySelector('#space-form');
+  const status = root.querySelector('#space-status');
+  const filterLabel = root.querySelector('.filter-label');
+  const resultTitle = root.querySelector('#result-title');
+  const cards = [...root.querySelectorAll('[data-product]')];
+  const refreshPlacement = setupPlacement(cards, form, state);
 
-window.addEventListener("popstate", event => {
-  state = event.state?.dugo ?? initial;
-  render(true);
-});
+  function update() {
+    filterLabel.textContent = state.filter
+      ? (state.filter.dimension === 'place' ? '장소' : '물건') + ' · ' + state.filter.product[state.filter.dimension]
+      : '전체 상품';
+    form.elements.width.value = state.space?.width ?? '';
+    form.elements.depth.value = state.space?.depth ?? '';
+    status.textContent = state.space ? '제품별 배치 가능 여부를 확인하세요.' : '치수 미확인';
 
-render();
+    for (const card of cards) {
+      const product = findProduct(card.dataset.product);
+      const values = productValues(product, state.space);
+      setValues(card, values);
+      card.hidden = Boolean(state.filter && state.filter.product !== product);
+      const fit = card.querySelector('.fit');
+      fit.hidden = !state.space;
+      fit.textContent = state.space ? values.fit : '';
+      card.querySelector('a').href = pageLink('detail.html', {
+        ...state,
+        product,
+        previewProduct: state.space ? product : null,
+      });
+    }
+    resultTitle.textContent = '상품 ' + cards.filter(card => !card.hidden).length + '개';
+    refreshPlacement();
+  }
+
+  function compare(width, depth) {
+    if (!validSpace(width, depth)) return;
+    state.space = { width, depth };
+    saveComparison(state);
+    update();
+    status.focus();
+  }
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    compare(form.elements.width.valueAsNumber, form.elements.depth.valueAsNumber);
+  });
+  root.querySelector('[data-action="example"]').addEventListener('click', () => compare(20, 16));
+  const reset = root.querySelector('[data-action="reset"]');
+  reset.addEventListener('click', () => {
+    state.filter = null;
+    state.space = null;
+    state.previewProduct = null;
+    history.replaceState(null, '', './browse.html');
+    update();
+    reset.focus();
+  });
+  update();
+}
+
+function showProduct(state, page) {
+  const { product, fromHome, filter, space, previewProduct } = state;
+  const image = root.querySelector('[data-product-image]');
+  if (image) {
+    image.src = './assets/' + product.id + '.webp';
+    image.alt = imageDescriptions[product.id];
+  }
+  setValues(root, productValues(product, space));
+  const forward = root.querySelector('[data-forward]');
+  if (forward) forward.href = pageLink(forward.dataset.forward, state);
+  const back = root.querySelector('[data-back]');
+  if (page === 'checkout') back.href = pageLink('detail.html', state);
+  if (page === 'detail') {
+    back.href = fromHome ? './index.html' : pageLink('browse.html', { filter, space, previewProduct });
+  }
+}
+
+const page = root.dataset.page;
+if (page === 'browse') {
+  startBrowse(readState());
+} else if (page) {
+  showProduct(readState(), page);
+} else {
+  showHome();
+}
+
+function setupPlacement(cards, form, state) {
+  const template = root.querySelector('#placement-template');
+  if (!template) return () => {};
+
+  const panel = template.content.querySelector('.placement-preview').cloneNode(true);
+  const title = panel.querySelector('[data-placement-title]');
+  const sizes = panel.querySelector('[data-placement-sizes]');
+  const diagram = panel.querySelector('[data-placement-diagram]');
+  const result = panel.querySelector('[data-placement-result]');
+  const detail = panel.querySelector('[data-placement-detail]');
+  const measurement = new Intl.NumberFormat('ko-KR', { maximumSignificantDigits: 10 });
+  const cm = value => measurement.format(value) + 'cm';
+
+  root.append(panel);
+
+  const toggles = cards.map(card => {
+    const product = findProduct(card.dataset.product);
+    const button = template.content.querySelector('.placement-toggle').cloneNode(true);
+    button.setAttribute('aria-label', product.name + ' 내 공간에 놓아보기');
+    card.append(button);
+
+    button.addEventListener('click', () => {
+      state.previewProduct = state.previewProduct === product ? null : product;
+      saveComparison(state);
+      refresh();
+    });
+
+    return { card, product, button };
+  });
+
+  function refresh() {
+    const selected = toggles.find(({ card, product }) =>
+      !card.hidden && product === state.previewProduct
+    );
+    for (const toggle of toggles) {
+      toggle.button.setAttribute('aria-expanded', String(toggle === selected));
+    }
+    panel.hidden = !selected;
+    if (!selected) return;
+
+    const { card, product } = selected;
+    if (panel.parentElement !== card) card.append(panel);
+    const { space } = state;
+    title.textContent = '내 공간에 놓아보기 · ' + product.name;
+    detail.href = pageLink('detail.html', { ...state, product });
+    diagram.hidden = !space;
+    sizes.textContent = '제품 ' + cm(product.width) + ' × ' + cm(product.depth);
+
+    if (!space) {
+      panel.dataset.overflow = 'false';
+      result.textContent = '가로와 깊이를 입력하면 배치도를 볼 수 있어요.';
+      return;
+    }
+
+    sizes.textContent = '내 공간 ' + cm(space.width) + ' × ' + cm(space.depth) +
+      ' · ' + sizes.textContent;
+
+    const width = Math.max(space.width, product.width);
+    const depth = Math.max(space.depth, product.depth);
+    const scale = 88 / Math.max(width, depth);
+    const styles = {
+      'diagram-left': (100 - width * scale) / 2,
+      'diagram-top': (100 - depth * scale) / 2,
+      'space-width': space.width * scale,
+      'space-depth': space.depth * scale,
+      'product-width': product.width * scale,
+      'product-depth': product.depth * scale,
+      'inside-width': Math.min(space.width / product.width, 1) * 100,
+      'inside-depth': Math.min(space.depth / product.depth, 1) * 100,
+    };
+
+    for (const [name, value] of Object.entries(styles)) {
+      diagram.style.setProperty('--' + name, value + '%');
+    }
+
+    const freeWidth = space.width - product.width;
+    const freeDepth = space.depth - product.depth;
+    const needed = [
+      freeWidth < 0 ? '가로 ' + cm(-freeWidth) : '',
+      freeDepth < 0 ? '깊이 ' + cm(-freeDepth) : '',
+    ].filter(Boolean);
+
+    panel.dataset.overflow = String(needed.length > 0);
+    result.textContent = needed.length
+      ? needed.join(' · ') + ' 더 필요해요.'
+      : '배치 가능 · 가로 ' + cm(freeWidth) + ' · 깊이 ' + cm(freeDepth) + ' 여유';
+  }
+
+  panel.querySelector('[data-placement-edit]').addEventListener('click', () => {
+    form.elements.width.focus();
+  });
+
+  return refresh;
+}
