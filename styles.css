@@ -59,7 +59,7 @@ img { max-width: 100%; vertical-align: middle; }
 }
 .header.with-back { grid-template-columns: 44px auto 1fr; }
 .header-label { justify-self: end; color: var(--muted); font-size: .8rem; font-weight: 550; }
-.logo { display: block; width: 76px; height: auto; }
+.logo, .home-logo { display: block; width: 73px; height: auto; }
 
 .panel, .tile, .button, .icon-button, .field input {
   border: 1px solid var(--line);
@@ -141,12 +141,17 @@ img { max-width: 100%; vertical-align: middle; }
 .price-list .total { margin-top: 3px; }
 .price-list .total dt { color: inherit; font-weight: 700; }
 
+@media (max-width: 620px) {
+  .logo, .home-logo { width: 47px; }
+}
+
 @media (max-width: 390px) {
   .screen { min-height: 100svh; }
 }
 
 @media (max-width: 360px) {
   :root { --mobile-gutter: 20px; }
+  .logo, .home-logo { width: 43px; }
   .header-label { font-size: .76rem; }
 }
 
@@ -251,7 +256,6 @@ img { max-width: 100%; vertical-align: middle; }
     border-bottom: 1px solid var(--line);
   }
 
-  .logo { width: 88px; }
   .header-label, .hint { font-size: .95rem; }
   .section h2 { font-size: 1.25rem; }
   .screen-title { font-size: 1.9rem; }
@@ -305,7 +309,6 @@ img { max-width: 100%; vertical-align: middle; }
     align-items: start;
   }
 
-  .logo { width: 100px; }
   .banner { padding: 36px; }
   .panel { padding: 20px; }
 

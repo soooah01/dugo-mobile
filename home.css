@@ -36,7 +36,6 @@ html:has(.dugo-home) {
   border-bottom: 1px solid var(--home-line);
 }
 
-.home-logo { display: block; width: 73px; }
 .home-logo img, .footer-inner img { display: block; width: 100%; height: auto; }
 .home-nav { display: flex; align-items: center; gap: 24px; }
 .home-nav a, .home-utility, .home-text-link {
@@ -48,17 +47,14 @@ html:has(.dugo-home) {
 }
 .home-nav a, .home-utility { white-space: nowrap; }
 .home-nav-cta {
-  gap: 7px;
   padding-inline: 16px;
   border-radius: 40px;
   background: #f4dfa3;
 }
 .home-nav-cta:hover { background: #ecd18b; }
-.home-nav-about { gap: 5px; }
 .home-nav-about:hover, .home-text-link:hover { text-decoration: underline; text-underline-offset: 5px; }
 .home-utility {
   justify-self: end;
-  gap: 9px;
   padding: 0 15px;
   border: 1px solid var(--home-line);
   border-radius: 40px;
@@ -96,7 +92,6 @@ html:has(.dugo-home) {
   letter-spacing: -.045em;
   word-break: keep-all;
 }
-.home-text-link { gap: 7px; }
 .room-links {
   display: flex;
   flex-wrap: wrap;
@@ -133,9 +128,7 @@ html:has(.dugo-home) {
 }
 .card-caption {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: baseline;
-  gap: 3px 9px;
+  gap: 3px;
   margin-top: 10px;
 }
 .card-caption h3 {
@@ -148,7 +141,7 @@ html:has(.dugo-home) {
   word-break: keep-all;
 }
 .catalog-card:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
-.card-caption p { grid-column: 1 / -1; color: var(--home-muted); font-size: .875rem; }
+.card-caption p { color: var(--home-muted); font-size: .875rem; }
 
 .home-service {
   display: flex;
@@ -184,12 +177,10 @@ html:has(.dugo-home) {
 @media (max-width: 620px) {
   .home-wrap { width: calc(100% - var(--mobile-gutter) * 2); }
   .home-header { grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; min-height: 66px; }
-  .home-logo { width: 47px; }
   .home-nav { justify-content: center; gap: 10px; }
   .home-nav a, .home-utility { font-size: .79rem; }
-  .home-nav-cta { padding-inline: 11px; gap: 5px; }
-  .home-nav-about { gap: 4px; }
-  .home-utility { padding: 0 9px; gap: 4px; }
+  .home-nav-cta { padding-inline: 11px; }
+  .home-utility { padding-inline: 9px; }
   .home-intro { padding-top: 27px; }
   .intro-label { font-size: .8rem; }
   .home-intro h1 { font-size: clamp(2rem, 10.5vw, 2.625rem); line-height: 1.12; }
@@ -202,7 +193,7 @@ html:has(.dugo-home) {
   .room-links a { min-height: 40px; padding: 0 9px; font-size: .76rem; }
   .catalog-grid { gap: 21px 10px; }
   .catalog-photo { border-radius: 7px; }
-  .card-caption { gap: 2px 4px; margin-top: 7px; }
+  .card-caption { gap: 2px; margin-top: 7px; }
   .card-caption h3 { font-size: .9375rem; }
   .card-caption p { font-size: .77rem; }
   .home-service { flex-wrap: wrap; gap: 12px; margin-bottom: 36px; padding: 17px; }
@@ -214,7 +205,6 @@ html:has(.dugo-home) {
 }
 
 @media (max-width: 360px) {
-  .home-logo { width: 43px; }
   .home-nav a, .home-header .home-utility { font-size: .74rem; }
   .home-nav { gap: 7px; }
   .home-nav-cta, .home-header .home-utility { padding-inline: 8px; }
