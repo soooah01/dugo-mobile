@@ -1,12 +1,12 @@
 const products = [
   {
     id: "key-tray",
-    name: "열쇠 트레이",
+    name: "차키·열쇠 트레이",
     place: "현관 선반",
     object: "열쇠",
-    width: 14,
+    width: 15,
     depth: 9,
-    condition: "내부 12 × 7 cm",
+    condition: "차키와 열쇠를 나란히 놓기 좋은 낮은 트레이",
     description: "외출할 때 열쇠를 한 손으로 집어요.",
     price: 16000,
   },
@@ -15,9 +15,9 @@ const products = [
     name: "스마트폰 거치대",
     place: "책상",
     object: "스마트폰",
-    width: 9,
-    depth: 10,
-    condition: "케이스 포함 두께 13 mm 이하",
+    width: 8.5,
+    depth: 9,
+    condition: "받침 가운데 홈으로 충전선을 연결할 수 있어요.",
     description: "책상 한쪽에 휴대폰을 세워 둬요.",
     price: 22000,
   },
@@ -27,10 +27,43 @@ const products = [
     place: "협탁",
     object: "안경",
     width: 18,
-    depth: 9,
-    condition: "안경을 올리는 면 16 × 7 cm",
+    depth: 8,
+    condition: "접은 안경을 올려두는 낮은 받침",
     description: "잠들기 전 안경을 내려놓고 아침에 바로 집어요.",
     price: 18000,
+  },
+  {
+    id: "jewelry-tray",
+    name: "블루 체크 액세서리 트레이",
+    place: "화장대",
+    object: "액세서리",
+    width: 11,
+    depth: 8,
+    condition: "귀걸이를 따로 담을 수 있는 오목한 칸",
+    description: "반지와 목걸이, 귀걸이를 한곳에 두어요.",
+    price: 19000,
+  },
+  {
+    id: "jewelry-tray-round",
+    name: "원형 액세서리 트레이",
+    place: "화장대",
+    object: "액세서리",
+    width: 10,
+    depth: 10,
+    condition: "지름 10 cm · 가운데 기둥에 반지를 걸 수 있어요.",
+    description: "반지는 기둥에, 귀걸이와 목걸이는 트레이에 놓아요.",
+    price: 19000,
+  },
+  {
+    id: "tomorrow-pocket",
+    name: "내일 챙김 포켓",
+    place: "현관 선반",
+    object: "봉투·수첩",
+    width: 18,
+    depth: 7,
+    condition: "봉투와 작은 수첩을 세워 두는 포켓",
+    description: "다음 날 챙길 물건을 현관 선반에 미리 모아 두어요.",
+    price: 28000,
   },
 ];
 
@@ -39,9 +72,12 @@ const shippingFee = 3000;
 const root = document.querySelector('#screen');
 const formatter = new Intl.NumberFormat('ko-KR');
 const imageDescriptions = {
-  'key-tray': '현관 선반의 갈색 트레이에 담긴 열쇠',
-  'phone-stand': '나무 거치대에 세워 둔 스마트폰',
-  'glasses-mat': '협탁 위 갈색 매트에 놓인 안경',
+  'key-tray': '차키와 열쇠를 담은 더스티 블루 트레이',
+  'phone-stand': '살구색 받침의 도자기 거치대에 세운 스마트폰',
+  'glasses-mat': '블루 테두리의 받침에 놓인 브라운 안경',
+  'jewelry-tray': '반지와 목걸이가 담긴 블루 체크 액세서리 트레이',
+  'jewelry-tray-round': '반지 기둥과 귀걸이가 있는 블루 원형 액세서리 트레이',
+  'tomorrow-pocket': '봉투와 수첩을 꽂아 둔 크림색 내일 챙김 포켓',
 };
 
 function findProduct(id) {
@@ -149,7 +185,8 @@ function startBrowse(state) {
       const product = findProduct(card.dataset.product);
       const values = productValues(product, state.space);
       setValues(card, values);
-      card.hidden = Boolean(state.filter && state.filter.product !== product);
+      const dimension = state.filter?.dimension;
+      card.hidden = Boolean(dimension && product[dimension] !== state.filter.product[dimension]);
       const fit = card.querySelector('.fit');
       fit.hidden = !state.space;
       fit.textContent = state.space ? values.fit : '';
@@ -192,7 +229,7 @@ function showProduct(state, page) {
   const { product, fromHome, filter, space, previewProduct } = state;
   const image = root.querySelector('[data-product-image]');
   if (image) {
-    image.src = './assets/' + product.id + '.webp';
+    image.src = './assets/products/' + product.id + '.png';
     image.alt = imageDescriptions[product.id];
   }
   setValues(root, productValues(product, space));

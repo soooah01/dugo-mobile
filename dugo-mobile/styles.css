@@ -17,18 +17,19 @@
 :root {
   color-scheme: light;
   font-family: "Noto Sans", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  color: #252422;
-  background: #e9eaed;
-  --background: #f3f4f6;
-  --surface: #fff;
-  --soft: #ebecee;
-  --line: #d7d8dc;
-  --muted: #555454;
-  --action: #2e2d2c;
+  --background: #faf6ef;
+  --surface: #fffdf9;
+  --soft: #f3e9de;
+  --line: #ddcfc2;
+  --muted: #68564c;
+  --action: #392c28;
+  --mobile-gutter: 24px;
+  color: var(--action);
+  background: var(--background);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; line-height: 1.45; }
+body { margin: 0; line-height: 1.45; background: var(--background); }
 h1, h2, p, ul, dl, dd, fieldset { margin: 0; }
 h1, h2 { line-height: 1.2; letter-spacing: -.035em; }
 button, input { font: inherit; color: inherit; }
@@ -45,9 +46,8 @@ img { max-width: 100%; vertical-align: middle; }
   width: min(100%, 390px);
   min-height: max(844px, 100svh);
   margin-inline: auto;
-  padding: 20px;
+  padding: 20px var(--mobile-gutter);
   background: var(--background);
-  border-inline: 1px solid var(--line);
 }
 .screen:focus { outline: none; }
 .header {
@@ -59,7 +59,7 @@ img { max-width: 100%; vertical-align: middle; }
 }
 .header.with-back { grid-template-columns: 44px auto 1fr; }
 .header-label { justify-self: end; color: var(--muted); font-size: .8rem; font-weight: 550; }
-.logo { display: block; width: 76px; height: auto; }
+.logo, .home-logo { display: block; width: 73px; height: auto; }
 
 .panel, .tile, .button, .icon-button, .field input {
   border: 1px solid var(--line);
@@ -84,7 +84,7 @@ img { max-width: 100%; vertical-align: middle; }
   list-style: none;
 }
 .tile { display: block; width: 100%; height: 100%; padding: 7px; text-align: left; }
-.tile:hover, .button.secondary:hover, .icon-button:hover { border-color: #8a8684; background: #f9f9fa; }
+.tile:hover, .button.secondary:hover, .icon-button:hover { border-color: #8a8684; background: #f7ede1; }
 .tile-name { display: block; margin-top: 4px; font-size: .81rem; font-weight: 750; overflow-wrap: anywhere; }
 .tile .small { display: block; font-size: .75rem; }
 .product-photo { display: block; width: 100%; border-radius: 5px; object-fit: cover; }
@@ -141,12 +141,17 @@ img { max-width: 100%; vertical-align: middle; }
 .price-list .total { margin-top: 3px; }
 .price-list .total dt { color: inherit; font-weight: 700; }
 
-@media (max-width: 390px) {
-  .screen { min-height: 100svh; border-inline: 0; }
+@media (max-width: 620px) {
+  .logo, .home-logo { width: 47px; }
 }
 
-@media (max-width: 350px) {
-  .screen { padding-inline: 14px; }
+@media (max-width: 390px) {
+  .screen { min-height: 100svh; }
+}
+
+@media (max-width: 360px) {
+  :root { --mobile-gutter: 20px; }
+  .logo, .home-logo { width: 43px; }
   .header-label { font-size: .76rem; }
 }
 
@@ -251,7 +256,6 @@ img { max-width: 100%; vertical-align: middle; }
     border-bottom: 1px solid var(--line);
   }
 
-  .logo { width: 88px; }
   .header-label, .hint { font-size: .95rem; }
   .section h2 { font-size: 1.25rem; }
   .screen-title { font-size: 1.9rem; }
@@ -305,7 +309,6 @@ img { max-width: 100%; vertical-align: middle; }
     align-items: start;
   }
 
-  .logo { width: 100px; }
   .banner { padding: 36px; }
   .panel { padding: 20px; }
 
@@ -410,4 +413,11 @@ img { max-width: 100%; vertical-align: middle; }
   .screen[data-page="complete"] {
     width: min(calc(100% - 64px), 900px);
   }
+}
+
+/* 상품 상세 사진의 원본 비율을 유지합니다. */
+.screen[data-page="detail"] .detail-photo {
+  aspect-ratio: auto;
+  height: auto;
+  object-fit: contain;
 }
